@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samuel Dallé — galerie virtuelle</title>
+<meta name="description" content="Galerie virtuelle et boutique de Samuel Dallé, artiste peintre à Douala, Cameroun. Toiles, T-shirts, tirages et papeterie.">
+<meta property="og:title" content="Samuel Dallé — galerie virtuelle">
+<meta property="og:description" content="Toiles et produits dérivés de Samuel Dallé, artiste peintre à Douala.">
+<meta property="og:image" content="images/maitres.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141311;--bg2:#1C1A18;--ink:#EDEAE4;--soft:#C9C4BB;--mute:#A8A39B;--line:#3A3733;--acc:#E8562A;--frame:#0B0A09}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+a{color:var(--ink);text-decoration:none}a:hover{color:#F08A5D}
+button{font-family:inherit;cursor:pointer;color:inherit}
+img{max-width:100%}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.eyebrow{margin:0;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.display{font-family:Syne,sans-serif;font-weight:700;letter-spacing:-.02em;margin:0}
+.pill{min-height:44px;padding:0 22px;border-radius:999px;border:1px solid #5A5650;background:transparent;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.pill.on,.pill.solid{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.pill.acc{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+.lead{font-size:17px;line-height:1.7;color:var(--soft);margin:0}
+header{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:24px 0}
+.brand{font-family:Syne,sans-serif;font-weight:800;font-size:22px;letter-spacing:.06em}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:#24211E}
+.tabs button{min-height:44px;padding:0 22px;border-radius:999px;border:0;background:transparent;font-size:15px;font-weight:500}
+.tabs button.on{background:var(--ink);color:var(--bg)}
+.frame{padding:12px;background:var(--frame);box-shadow:0 30px 50px -20px rgba(0,0,0,.85)}
+.frame img{display:block;width:100%;height:auto}
+.wall{position:relative;padding:56px 40px 64px;background:radial-gradient(ellipse at 50% -10%,#3A3631 0%,#25221F 55%,#1E1C1A 100%)}
+.wall::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:var(--frame)}
+.works{display:flex;flex-wrap:wrap;gap:44px;align-items:flex-end}
+.work{min-width:0;display:flex;flex-direction:column;gap:14px;color:inherit;text-align:left;background:none;border:0;padding:0}
+.work.sel .frame{outline:2px solid var(--acc);outline-offset:6px}
+.work h3{margin:0;font-family:Syne,sans-serif;font-size:18px}
+.work small{font-size:14px;color:var(--mute)}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px}
+.thumbs button{padding:4px;border:0;background:var(--frame);opacity:.7}
+.thumbs button.on{opacity:1;outline:2px solid var(--acc)}
+.thumbs img{display:block;object-fit:cover}
+dl.meta{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+dt{font-size:13px;color:var(--mute)}dd{margin:4px 0 0;font-size:16px}
+.grid{display:grid;gap:32px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.tees{display:grid;gap:48px;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr))}
+.swatch{width:44px;height:44px;border-radius:999px;border:2px solid var(--line)}
+.swatch.on{outline:2px solid var(--acc);outline-offset:3px}
+.size{min-width:48px;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid #5A5650;background:transparent;font-size:14px}
+.size.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.mock{position:relative;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.info{margin-top:64px;padding:32px;background:var(--bg2);display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;font-size:15px;line-height:1.6;color:var(--soft)}
+.info b{color:var(--ink)}
+.info p{margin:6px 0 0}
+/* panier */
+#cart{position:fixed;inset:0;z-index:50;display:none}
+#cart.open{display:block}
+#cart .shade{position:absolute;inset:0;background:rgba(0,0,0,.6)}
+#cart aside{position:absolute;right:0;top:0;bottom:0;width:min(100%,440px);background:var(--bg2);padding:28px;overflow:auto;display:flex;flex-direction:column;gap:20px}
+.line{display:flex;gap:14px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.line img{width:64px;height:64px;object-fit:cover}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:36px;height:36px;border-radius:999px;border:1px solid #5A5650;background:transparent;font-size:18px}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--soft)}
+label.f input{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #5A5650;background:var(--bg);color:var(--ink);font-size:15px;font-family:inherit}
+.pay{display:flex;gap:10px;align-items:center;min-height:44px;padding:0 14px;border:1px solid #5A5650;border-radius:8px;font-size:15px;cursor:pointer}
+.pay input{accent-color:var(--acc);width:18px;height:18px}
+.wa{min-height:52px;border-radius:999px;border:0;background:#25D366;color:#0B1A10;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px}
+.wa:disabled{opacity:.5;cursor:not-allowed}
+@media (max-width:640px){.wall{padding:32px 20px 44px}.hero-banner{height:360px!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="brand" href="#">SAMUEL DALLÉ<span style="color:var(--acc)">.</span></a>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+<div class="tabs" role="tablist" aria-label="Sections du site">
+<button role="tab" id="tab-gal" class="on" aria-selected="true">Galerie</button>
+<button role="tab" id="tab-shop" aria-selected="false">Boutique</button>
+</div>
+<button class="pill" id="open-cart" aria-label="Ouvrir le panier">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+<span>Panier (<span id="cart-count">0</span>)</span>
+</button>
+</div>
+</header>
+</div>
+
+<main id="view-gal">
+<section class="wrap" style="padding-top:40px;padding-bottom:88px;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+<div style="flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:26px">
+<p class="eyebrow">Galerie virtuelle · Douala, Cameroun</p>
+<h1 class="display" style="font-size:clamp(46px,6.5vw,96px);line-height:.95">La rue est un tableau vivant.</h1>
+<p class="lead" style="max-width:480px;font-size:18px">Samuel Dallé peint l'espace urbain, chargé, tumultueux et atypique. Entre abstraction, cubisme afro-futuriste et réalisme, ses foules et ses visages racontent une Afrique à la fois rurale et moderne.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a class="pill acc" href="#salle">Entrer dans la salle →</a>
+<a class="pill" href="#artiste">L'artiste</a>
+</div>
+</div>
+<figure style="flex:1 1 440px;min-width:0;margin:0;display:flex;flex-direction:column;gap:14px">
+<div class="frame" style="padding:18px"><img src="images/maitres.jpg" alt="Les maîtres du jeu : un grand visage bleu face à une foule de figures noires et blanches sur fond rouge"></div>
+<figcaption style="font-size:14px;color:var(--mute)">Les maîtres du jeu, 2026 · Acrylique sur toile de coton, 120 × 120 cm</figcaption>
+</figure>
+</section>
+
+<section id="salle" style="background:var(--bg2);padding:80px 0 96px">
+<div class="wrap">
+<p class="eyebrow" style="margin-bottom:8px">La salle · <span id="work-count"></span> toiles</p>
+<h2 class="display" style="font-size:44px;margin-bottom:12px">Sur les murs</h2>
+<p class="lead" style="max-width:560px;font-size:16px;margin-bottom:44px">Cliquez sur une toile pour l'approcher, voir ses détails et lire son histoire.</p>
+<div class="wall"><div class="works" id="works"></div></div>
+</div>
+</section>
+
+<section id="oeuvre" class="wrap" style="padding-top:96px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
+<div style="flex:3 1 520px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:center;align-items:center;padding:28px;background:var(--bg2);min-height:380px">
+<img id="cur-img" src="" alt="" style="display:block;max-width:100%;max-height:680px;width:auto;height:auto;box-shadow:0 40px 80px -30px rgba(0,0,0,.9)">
+</div>
+<div class="thumbs" id="cur-views"></div>
+</div>
+<div style="flex:2 1 340px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<p class="eyebrow" style="color:var(--acc)">Œuvre en vue · <span id="cur-idx"></span></p>
+<h2 class="display" id="cur-title" style="font-size:46px;line-height:1"></h2>
+<p id="cur-year" style="margin:0;font-size:18px;color:var(--soft)"></p>
+<dl class="meta"><div><dt>Technique</dt><dd id="cur-medium"></dd></div><div><dt>Format</dt><dd id="cur-size"></dd></div></dl>
+<p class="lead" id="cur-text"></p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
+<button class="pill" id="prev">← Précédente</button>
+<button class="pill solid" id="next">Suivante →</button>
+<a class="pill" id="ask" href="#" target="_blank" rel="noopener" style="border:0;color:var(--acc)">Se renseigner sur WhatsApp</a>
+</div>
+</div>
+</section>
+
+<section id="artiste" style="background:var(--bg2)">
+<div class="wrap" style="padding-top:96px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
+<div style="flex:1 1 300px;min-width:0;max-width:440px">
+<img src="images/portrait-blanc.jpg" alt="Portrait de Samuel Dallé en costume blanc" style="display:block;width:100%;aspect-ratio:1/1;object-fit:cover">
+</div>
+<div style="flex:2 1 440px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<p class="eyebrow">L'artiste</p>
+<h2 class="display" style="font-size:48px">Samuel Dallé</h2>
+<p class="lead">Né en 1980 à Bandjoun, au Cameroun, Samuel Dallé vit et travaille à Douala. Très jeune, il crée des motifs textiles dans l'atelier de sa mère à Bafoussam. Il se forme à l'IFA de Mbalmayo (1999-2000, lauréat national en 2002), puis à l'Académie des Beaux-Arts de Kinshasa, dans les ateliers de Roger Botembe, son mentor. Il est co-fondateur et mentor du collectif 3Kokoricos (Kristine Tsala, Aza Mansongi), entre Kinshasa et Douala.</p>
+<blockquote style="margin:8px 0;padding:0;font-family:Syne,sans-serif;font-size:28px;font-weight:700;line-height:1.25;color:var(--acc)">« La rue est un extraordinaire tableau vivant. »</blockquote>
+<p class="lead">Son œuvre questionne la quête de liberté et d'expansion de l'Homme, son rapport intime à la ville, son angoisse face à la machine, l'ordinateur et les fils. Les perspectives sont absentes, l'espace se restreint, et la couleur sociétale devient hautement explosive. Silhouettes en abondance, figures entrevues, gestes qui s'échappent.</p>
+<dl style="margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;padding-top:24px;border-top:1px solid var(--line)">
+<div><dt>WhatsApp / téléphone</dt><dd><a href="https://wa.me/237690548788" target="_blank" rel="noopener">+237 690 548 788</a></dd></div>
+<div><dt>E-mail</dt><dd><a href="mailto:samueldalle@gmail.com">samueldalle@gmail.com</a></dd></div>
+<div><dt>Instagram</dt><dd><a href="https://instagram.com/s.dalle" target="_blank" rel="noopener">@s.dalle</a></dd></div>
+<div><dt>Facebook</dt><dd>Samuel Dallé</dd></div>
+</dl>
+</div>
+</div>
+</section>
+</main>
+
+<main id="view-shop" hidden>
+<section class="wrap" style="padding-top:40px;padding-bottom:96px">
+<div style="display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-end;margin-bottom:40px">
+<div style="flex:1 1 460px;min-width:0">
+<p class="eyebrow" style="margin-bottom:16px">Boutique · produits dérivés</p>
+<h1 class="display" style="font-size:clamp(42px,5.5vw,80px);line-height:.95">Emportez un morceau de l'atelier.</h1>
+<p class="lead" style="margin-top:20px;max-width:520px">T-shirts, tirages, sacs et papeterie, tous tirés des toiles de Samuel Dallé. Commande par WhatsApp, paiement Orange Money, MTN MoMo ou à la livraison.</p>
+</div>
+<div role="tablist" aria-label="Catégories" id="cats" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+</div>
+
+<div id="tee-block" style="margin-bottom:80px">
+<div style="position:relative;overflow:hidden;margin-bottom:40px">
+<img class="hero-banner" src="images/tee06.jpg" alt="Un couple porte le T-shirt Visage bleu dans une galerie" style="display:block;width:100%;height:440px;object-fit:cover;object-position:center 30%">
+<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,19,17,.92) 0%,rgba(20,19,17,.6) 45%,rgba(20,19,17,0) 75%)"></div>
+<div style="position:absolute;left:0;top:0;bottom:0;max-width:520px;padding:40px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px">
+<p class="eyebrow" style="color:var(--acc)">Collection T-shirts</p>
+<h2 class="display" style="font-size:clamp(36px,5vw,52px);line-height:1">Portez l'œuvre.</h2>
+<p class="lead" style="color:#E0DBD2">Quatre visages peints par Samuel Dallé, imprimés sur coton. Pour adultes et enfants.</p>
+</div>
+</div>
+<div class="tees" id="tees"></div>
+</div>
+
+<div id="prod-block">
+<h2 class="display" id="prod-title" style="font-size:36px;margin-bottom:32px">Tirages, sacs et papeterie</h2>
+<div class="grid" id="products"></div>
+</div>
+
+<div class="info">
+<div><b>Livraison</b><p>Douala et Yaoundé : livraison en une semaine maximum.<br>Partout dans le monde : expédition via DHL.</p></div>
+<div><b>Paiement</b><p>Orange Money, MTN Mobile Money, ou paiement à la livraison.</p></div>
+<div><b>Commander</b><p>Ajoutez vos articles au panier, puis envoyez la commande sur WhatsApp au <a href="https://wa.me/237690548788" target="_blank" rel="noopener">+237 690 548 788</a>.</p></div>
+</div>
+</section>
+</main>
+
+<footer class="wrap" style="padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:14px;color:var(--mute);border-top:1px solid #2A2826">
+<span>© Samuel Dallé — tous droits réservés · Douala, Cameroun</span>
+<span>Galerie ouverte 24 h/24</span>
+</footer>
+
+<div id="cart" aria-hidden="true">
+<div class="shade" id="cart-shade"></div>
+<aside role="dialog" aria-modal="true" aria-labelledby="cart-title">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<h2 class="display" id="cart-title" style="font-size:30px">Votre panier</h2>
+<button class="pill" id="close-cart" aria-label="Fermer le panier" style="padding:0 16px">✕</button>
+</div>
+<div id="cart-lines" style="display:flex;flex-direction:column;gap:16px"></div>
+<div id="cart-form" style="display:flex;flex-direction:column;gap:14px">
+<label class="f">Votre nom<input id="c-name" autocomplete="name"></label>
+<label class="f">Ville et quartier de livraison<input id="c-city" placeholder="Ex. : Douala, Bonapriso"></label>
+<fieldset style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px">
+<legend style="font-size:14px;color:var(--soft);margin-bottom:6px">Mode de paiement</legend>
+<label class="pay"><input type="radio" name="pay" value="Orange Money" checked> Orange Money</label>
+<label class="pay"><input type="radio" name="pay" value="MTN Mobile Money"> MTN Mobile Money</label>
+<label class="pay"><input type="radio" name="pay" value="Paiement à la livraison"> Paiement à la livraison</label>
+</fieldset>
+<button class="wa" id="send-wa">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.3z"/></svg>
+Commander sur WhatsApp
+</button>
+<p style="margin:0;font-size:13px;line-height:1.5;color:var(--mute)">WhatsApp s'ouvre avec votre commande déjà rédigée. Samuel vous confirme le prix, la livraison et le paiement.</p>
+</div>
+</aside>
+</div>
+
+<script>
+const WA = '237690548788';
+const I = (f) => 'images/' + f;
+const WORKS = [
+  { title: 'Les maîtres du jeu', year: '2026', size: '120 × 120 cm', medium: 'Acrylique sur toile de coton', flex: '1 1 280px', alt: 'Un grand visage bleu face à une foule de figures noires et blanches sur fond rouge', views: [['Vue d’ensemble', 'maitres.jpg']],
+    text: 'Un grand visage bleu, à gauche, fait face à une foule compacte de figures noires et blanches. Autour, un rouge incandescent envahit tout l’espace. Qui mène la partie, et qui la subit ?' },
+  { title: 'Fara Fara', year: '2025', size: '125 × 75 cm', medium: 'Acrylique sur toile', flex: '2 1 520px', alt: 'Toile panoramique orange : une procession de personnages et un grand visage vert et jaune', views: [['Vue d’ensemble', 'fara.jpg'], ['Autre prise', 'orange-large.jpg']],
+    text: 'À gauche, une procession de petits personnages, bras levés ; à droite, un grand visage vert et jaune, la main sous le menton, qui observe la scène. Tout baigne dans un rouge-orangé incandescent.' },
+  { title: 'Les chemins de la dignité', year: '2025', size: '120 × 120 cm', medium: 'Acrylique sur toile', flex: '1 1 280px', alt: 'Une foule colorée sous un grand visage bleu et jaune, un poing levé dans un cercle vert', views: [['Vue d’ensemble', 'chemins.jpg'], ['Autre prise', 'foule.jpg'], ['Cadrage large', 'foule-3.jpg']],
+    text: 'Une foule dense avance au cœur de la toile, sous un grand visage bleu et jaune. Un poing levé dans un cercle vert, des silhouettes en marche, des roses et des bleus électriques : la toile a l’énergie d’une marche collective.' },
+  { title: 'Wake Up', year: '2025', size: '120 × 120 cm', medium: 'Acrylique sur toile', flex: '1 1 280px', alt: 'Quatre personnages serrés sur fond orange, l’un tient une lampe-tempête', views: [['Vue d’ensemble', 'wakeup.jpg'], ['Détail gauche', 'lanterne-detail-2.jpg'], ['Détail droit', 'lanterne-detail-1.jpg']],
+    text: 'Quatre personnages serrés les uns contre les autres sur un fond orange brûlé. L’un tient une lampe-tempête, un autre lève le poing, un troisième porte un bouquet blanc. Un appel à se réveiller, ensemble.' },
+  { title: 'Dikalo', year: '2024', size: '140 × 95 cm', medium: 'Acrylique sur toile', flex: '1 1 240px', alt: 'Deux figures découpées en plans bleus, blancs et rouges', views: [['Vue d’ensemble', 'dikalo.jpg']],
+    text: 'Une toile verticale où deux figures se superposent, découpées en plans bleus, blancs, noirs et rouges. Au centre, des mains tiennent un objet fait de pièces assemblées, comme un message que l’on se transmet.' },
+  { title: 'Urban Jungle 2', year: '2025', size: '120 × 120 cm', medium: 'Acrylique sur toile', flex: '1 1 280px', alt: 'Figures en noir, gris et blanc sur un fond rouge et jaune', views: [['Vue d’ensemble', 'urban.jpg']],
+    text: 'Une palette presque monochrome, noir, gris et blanc, que déchire un fond rouge et jaune. Les figures s’entassent, s’observent et se confondent avec la ville qui les entoure.' },
+  { title: 'Transfiguration', year: '2025', size: '160 × 95 cm', medium: 'Acrylique sur toile', flex: '2 1 520px', alt: 'Toile panoramique : une frise de visages et de corps aux couleurs vives', views: [['Vue d’ensemble', 'transfig.jpg']],
+    text: 'Une longue frise de visages et de corps qui se transforment de gauche à droite : gris, puis orangés, puis verts. Comme une foule qui change de peau au fil de sa traversée.' },
+  { title: 'Mélodie du kwatt', year: '2024', size: '80 × 80 cm', medium: 'Acrylique sur toile', flex: '1 1 240px', alt: 'Un groupe de personnages bleus en mouvement sur fond jaune et rose', views: [['Vue d’ensemble', 'melodie.jpg']],
+    text: 'Le kwatt, c’est le quartier. Ses habitants s’y croisent et y dansent presque, en bleus profonds sur un fond jaune et rose, au milieu des inscriptions et des objets du quotidien.' },
+  { title: '[TITRE À CONFIRMER]', year: '2025', size: '[DIMENSIONS]', medium: 'Acrylique sur toile', flex: '1 1 280px', alt: 'Cinq visages bleus rapprochés, une touche de rose vif', views: [['Vue d’ensemble', 'bleu.jpg']],
+    text: 'Cinq visages bleus se rapprochent, comme pris dans une conversation à voix basse. Les verts, les bruns et un éclat de rose vif viennent rompre la dominante froide.' },
+  { title: '[TITRE À CONFIRMER]', year: '[ANNÉE]', size: '[DIMENSIONS]', medium: 'Acrylique sur toile', flex: '1 1 220px', alt: 'Un masque jaune à la bouche ouverte et un drapeau rouge à étoile blanche', views: [['Détail', 'masque-detail.jpg']],
+    text: 'Un masque jaune à la bouche ouverte domine la composition, porté par un cortège de figures masquées. En arrière-plan, un drapeau rouge frappé d’une étoile blanche, sur un fond de lilas et de traits nerveux.' }
+];
+const HEX = { Noir: '#151515', Blanc: '#F4F2EE', Gris: '#9A9A9A', Marine: '#1F2A4D', 'Crème': '#EFE6D2', 'Pétrole': '#1E5A5E' };
+const SIZES = ['Enfant', 'S', 'M', 'L', 'XL', 'XXL'];
+const TEES = [
+  { id: 't1', name: 'T-shirt Visage bleu', desc: 'Le visage le plus coloré de la collection. Aussi en impression totale et en tailles enfant.', photos: ['tee06.jpg', 'tee07.jpg', 'tee08.jpg', 'tee09.jpg'], colors: ['Marine', 'Noir', 'Gris', 'Blanc', 'Crème', 'Pétrole'] },
+  { id: 't2', name: 'T-shirt Visage à l’œil', desc: 'Noir, blanc et une touche de rouge. Existe aussi en version « Street Wear » et en impression totale.', photos: ['tee15.jpg', 'tee13.jpg', 'tee11.jpg', 'tee14.jpg', 'tee16.jpg'], colors: ['Blanc', 'Gris', 'Noir'] },
+  { id: 't3', name: 'T-shirt Visage gris', desc: 'Un visage couronné aux tons gris et noirs, imprimé en grand sur la poitrine.', photos: ['tee03.jpg', 'tee01.jpg', 'tee05.jpg', 'tee04.jpg'], colors: ['Noir', 'Blanc'] },
+  { id: 't4', name: 'T-shirt Visage orange', desc: 'Un visage gris sur un fond orange et rouge, à porter seul ou sous une veste.', photos: ['tee02.jpg', 'tee10.jpg'], colors: ['Noir', 'Blanc'] }
+];
+const PRODUCTS = [
+  { id: 'p1', cat: 'print', kind: 'print', name: 'Tirage d’art — Les chemins de la dignité', detail: 'Impression giclée, papier mat', img: 'chemins.jpg', bg: '#2A2724' },
+  { id: 'p2', cat: 'print', kind: 'print', name: 'Tirage d’art — Wake Up', detail: 'Impression giclée, papier mat', img: 'wakeup.jpg', bg: '#3A2A22' },
+  { id: 'p3', cat: 'bag', kind: 'tote', name: 'Tote bag — Urban Jungle 2', detail: 'Toile de coton naturel', img: 'urban.jpg', bg: '#3A2624' },
+  { id: 'p5', cat: 'paper', kind: 'cards', name: 'Cartes postales — lot de 5', detail: 'Cinq toiles de la galerie', img: 'maitres.jpg', img2: 'melodie.jpg', img3: 'chemins.jpg', bg: '#2E2433' },
+  { id: 'p6', cat: 'paper', kind: 'book', name: 'Carnet — Dikalo', detail: 'Couverture souple, pages blanches', img: 'dikalo.jpg', bg: '#2B2A36' }
+];
+const CATS = [['all', 'Tout'], ['tee', 'T-shirts'], ['print', 'Tirages'], ['bag', 'Sacs'], ['paper', 'Papeterie']];
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let sel = 0, view = 0, cat = 'all';
+const teeState = {};
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('dalle-cart') || '[]'); } catch (e) { cart = []; }
+const save = () => { try { localStorage.setItem('dalle-cart', JSON.stringify(cart)); } catch (e) {} };
+
+/* onglets */
+function setTab(t) {
+  $('view-gal').hidden = t !== 'gal'; $('view-shop').hidden = t !== 'shop';
+  $('tab-gal').classList.toggle('on', t === 'gal'); $('tab-shop').classList.toggle('on', t === 'shop');
+  $('tab-gal').setAttribute('aria-selected', t === 'gal'); $('tab-shop').setAttribute('aria-selected', t === 'shop');
+  if (location.hash !== '#' + (t === 'shop' ? 'boutique' : 'galerie')) history.replaceState(null, '', t === 'shop' ? '#boutique' : '#galerie');
+  window.scrollTo(0, 0);
+}
+$('tab-gal').onclick = () => setTab('gal');
+$('tab-shop').onclick = () => setTab('shop');
+
+/* galerie */
+function renderWall() {
+  $('work-count').textContent = WORKS.length;
+  $('works').innerHTML = WORKS.map((w, i) => `<button class="work${i === sel ? ' sel' : ''}" style="flex:${w.flex}" data-i="${i}" aria-label="Voir ${esc(w.title)}">
+    <div class="frame"><img src="${I(w.views[0][1])}" alt="${esc(w.alt)}" loading="lazy"></div>
+    <div><h3>${esc(w.title)}</h3><small>${esc(w.year)} · ${esc(w.size)}</small></div></button>`).join('');
+  $('works').querySelectorAll('.work').forEach((b) => b.onclick = () => { sel = +b.dataset.i; view = 0; renderAll(); $('oeuvre').scrollIntoView(); });
+}
+function renderCur() {
+  const w = WORKS[sel];
+  $('cur-img').src = I(w.views[view][1]); $('cur-img').alt = w.alt;
+  $('cur-idx').textContent = (sel + 1) + ' / ' + WORKS.length;
+  $('cur-title').textContent = w.title; $('cur-year').textContent = 'Samuel Dallé, ' + w.year;
+  $('cur-medium').textContent = w.medium; $('cur-size').textContent = w.size; $('cur-text').textContent = w.text;
+  $('ask').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Bonjour Samuel, je souhaite me renseigner sur votre toile « ' + w.title + ' » (' + w.year + ').');
+  $('cur-views').innerHTML = w.views.length > 1 ? w.views.map((v, i) => `<button class="${i === view ? 'on' : ''}" data-v="${i}" aria-label="${esc(v[0])}"><img src="${I(v[1])}" alt="" style="width:80px;height:60px"><span style="display:block;padding:6px 2px 2px;font-size:12px;color:var(--soft)">${esc(v[0])}</span></button>`).join('') : '';
+  $('cur-views').querySelectorAll('button').forEach((b) => b.onclick = () => { view = +b.dataset.v; renderCur(); });
+}
+$('prev').onclick = () => { sel = (sel + WORKS.length - 1) % WORKS.length; view = 0; renderAll(); };
+$('next').onclick = () => { sel = (sel + 1) % WORKS.length; view = 0; renderAll(); };
+
+/* boutique */
+function renderCats() {
+  $('cats').innerHTML = CATS.map(([k, l]) => `<button role="tab" aria-selected="${k === cat}" class="pill${k === cat ? ' on' : ''}" data-k="${k}">${l}</button>`).join('');
+  $('cats').querySelectorAll('button').forEach((b) => b.onclick = () => { cat = b.dataset.k; renderShop(); });
+}
+function renderTees() {
+  $('tees').innerHTML = TEES.map((t) => {
+    const s = teeState[t.id] || (teeState[t.id] = { ph: 0, col: t.colors[0], sz: 'M' });
+    return `<article style="display:flex;flex-direction:column;gap:16px" data-t="${t.id}">
+      <img src="${I(t.photos[s.ph])}" alt="${esc(t.name)}, porté" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 25%;background:var(--bg2)">
+      <div class="thumbs">${t.photos.map((p, i) => `<button class="${i === s.ph ? 'on' : ''}" data-ph="${i}" aria-label="Photo ${i + 1}" style="padding:0"><img src="${I(p)}" alt="" loading="lazy" style="width:72px;height:54px"></button>`).join('')}</div>
+      <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline"><h3 class="display" style="font-size:24px">${esc(t.name)}</h3><div style="flex-shrink:0;font-weight:600">[PRIX]</div></div>
+      <p style="margin:0;font-size:15px;line-height:1.6;color:var(--mute)">${esc(t.desc)}</p>
+      <div><div style="font-size:14px;color:var(--soft);margin-bottom:10px">Couleur : <b style="color:var(--ink)">${esc(s.col)}</b></div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">${t.colors.map((c) => `<button class="swatch${c === s.col ? ' on' : ''}" data-col="${esc(c)}" aria-label="${esc(c)}" aria-pressed="${c === s.col}" style="background:${HEX[c]}"></button>`).join('')}</div></div>
+      <div><div style="font-size:14px;color:var(--soft);margin-bottom:10px">Taille : <b style="color:var(--ink)">${esc(s.sz)}</b></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">${SIZES.map((z) => `<button class="size${z === s.sz ? ' on' : ''}" data-sz="${z}" aria-pressed="${z === s.sz}">${z}</button>`).join('')}</div></div>
+      <button class="pill acc" data-add style="min-height:52px;font-size:16px">Ajouter au panier</button>
+    </article>`;
+  }).join('');
+  $('tees').querySelectorAll('article').forEach((a) => {
+    const t = TEES.find((x) => x.id === a.dataset.t), s = teeState[t.id];
+    a.querySelectorAll('[data-ph]').forEach((b) => b.onclick = () => { s.ph = +b.dataset.ph; renderTees(); });
+    a.querySelectorAll('[data-col]').forEach((b) => b.onclick = () => { s.col = b.dataset.col; renderTees(); });
+    a.querySelectorAll('[data-sz]').forEach((b) => b.onclick = () => { s.sz = b.dataset.sz; renderTees(); });
+    a.querySelector('[data-add]').onclick = () => addToCart({ key: t.id + '|' + s.col + '|' + s.sz, name: t.name, opts: s.col + ', taille ' + s.sz, img: t.photos[0] });
+  });
+}
+function mock(p) {
+  const im = (f, st) => `<img src="${I(f)}" alt="" loading="lazy" style="${st}">`;
+  if (p.kind === 'print') return `<div style="width:62%;padding:10px;background:var(--frame);box-shadow:0 24px 40px -18px rgba(0,0,0,.6)"><div style="padding:14px;background:#F4F1EA">${im(p.img, 'display:block;width:100%;aspect-ratio:1/1;object-fit:cover')}</div></div>`;
+  if (p.kind === 'tote') return `<div style="position:relative;width:56%;padding-top:18%"><div style="position:absolute;top:0;left:22%;width:56%;height:30%;border:7px solid #D9CFBD;border-bottom:0;border-radius:80px 80px 0 0"></div><div style="padding:18% 14%;background:#E6DDCC;box-shadow:0 24px 40px -18px rgba(0,0,0,.5)">${im(p.img, 'display:block;width:100%;aspect-ratio:1/1;object-fit:cover')}</div></div>`;
+  if (p.kind === 'cards') return `<div style="position:relative;width:70%;height:52%">${im(p.img3, 'position:absolute;left:0;top:10%;width:62%;height:80%;object-fit:cover;border:6px solid #F4F1EA;transform:rotate(-9deg)')}${im(p.img2, 'position:absolute;right:0;top:6%;width:62%;height:80%;object-fit:cover;border:6px solid #F4F1EA;transform:rotate(8deg)')}${im(p.img, 'position:absolute;left:19%;top:0;width:62%;height:84%;object-fit:cover;border:6px solid #F4F1EA;box-shadow:0 18px 30px -10px rgba(0,0,0,.6)')}</div>`;
+  return `<div style="position:relative;width:48%;aspect-ratio:3/4;border-radius:4px 10px 10px 4px;overflow:hidden;box-shadow:0 24px 40px -16px rgba(0,0,0,.7)">${im(p.img, 'display:block;width:100%;height:100%;object-fit:cover')}<div style="position:absolute;top:0;bottom:0;right:14%;width:7px;background:var(--bg)"></div></div>`;
+}
+function renderProducts() {
+  const list = PRODUCTS.filter((p) => cat === 'all' || p.cat === cat);
+  $('products').innerHTML = list.map((p) => `<article style="display:flex;flex-direction:column;gap:16px">
+    <div class="mock" style="background:${p.bg}">${mock(p)}</div>
+    <div style="display:flex;justify-content:space-between;gap:16px"><div><h3 class="display" style="font-size:19px">${esc(p.name)}</h3><p style="margin:6px 0 0;font-size:14px;color:var(--mute)">${esc(p.detail)}</p></div><div style="flex-shrink:0;font-weight:600">[PRIX]</div></div>
+    <button class="pill acc" data-id="${p.id}" style="min-height:48px">Ajouter au panier</button></article>`).join('');
+  $('products').querySelectorAll('[data-id]').forEach((b) => b.onclick = () => { const p = PRODUCTS.find((x) => x.id === b.dataset.id); addToCart({ key: p.id, name: p.name, opts: '', img: p.img }); });
+}
+function renderShop() {
+  renderCats();
+  $('tee-block').hidden = !(cat === 'all' || cat === 'tee');
+  $('prod-block').hidden = cat === 'tee';
+  $('prod-title').hidden = cat !== 'all';
+  renderTees(); renderProducts();
+}
+
+/* panier */
+function addToCart(item) {
+  const ex = cart.find((c) => c.key === item.key);
+  if (ex) ex.qty++; else cart.push({ ...item, qty: 1 });
+  save(); renderCart(); openCart(true);
+}
+function renderCart() {
+  const n = cart.reduce((a, c) => a + c.qty, 0);
+  $('cart-count').textContent = n;
+  $('cart-form').hidden = n === 0;
+  $('cart-lines').innerHTML = n === 0 ? '<p class="lead">Votre panier est vide. Découvrez la boutique pour y ajouter des articles.</p>' :
+    cart.map((c, i) => `<div class="line"><img src="${I(c.img)}" alt=""><div style="flex:1;min-width:0"><div style="font-weight:600">${esc(c.name)}</div><div style="font-size:14px;color:var(--mute)">${esc(c.opts)}</div></div>
+    <div class="qty"><button data-m="${i}" aria-label="Retirer un">−</button><span>${c.qty}</span><button data-p="${i}" aria-label="Ajouter un">+</button></div></div>`).join('');
+  $('cart-lines').querySelectorAll('[data-m]').forEach((b) => b.onclick = () => { const c = cart[+b.dataset.m]; c.qty--; if (c.qty <= 0) cart.splice(+b.dataset.m, 1); save(); renderCart(); });
+  $('cart-lines').querySelectorAll('[data-p]').forEach((b) => b.onclick = () => { cart[+b.dataset.p].qty++; save(); renderCart(); });
+}
+function openCart(o) { $('cart').classList.toggle('open', o); $('cart').setAttribute('aria-hidden', !o); if (o) $('close-cart').focus(); }
+$('open-cart').onclick = () => openCart(true);
+$('close-cart').onclick = () => openCart(false);
+$('cart-shade').onclick = () => openCart(false);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') openCart(false); });
+$('send-wa').onclick = () => {
+  const name = $('c-name').value.trim(), city = $('c-city').value.trim();
+  const pay = (document.querySelector('input[name=pay]:checked') || {}).value || '';
+  const lines = cart.map((c) => '• ' + c.qty + ' × ' + c.name + (c.opts ? ' (' + c.opts + ')' : '')).join('\n');
+  const msg = 'Bonjour Samuel, je souhaite commander :\n' + lines + '\n\nNom : ' + (name || '—') + '\nLivraison : ' + (city || '—') + '\nPaiement : ' + pay + '\n\nMerci !';
+  window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+};
+
+function renderAll() { renderWall(); renderCur(); }
+renderAll(); renderShop(); renderCart();
+if (location.hash === '#boutique') setTab('shop');
+</script>
+</body>
+</html>
