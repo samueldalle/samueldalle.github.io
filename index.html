@@ -71,6 +71,17 @@ label.f input{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid 
 .pay input{accent-color:var(--acc);width:18px;height:18px}
 .wa{min-height:52px;border-radius:999px;border:0;background:#25D366;color:#0B1A10;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px}
 .wa:disabled{opacity:.5;cursor:not-allowed}
+/* visionneuse plein écran */
+#lb{position:fixed;inset:0;z-index:60;background:#080706;display:none;align-items:center;justify-content:center;padding:76px 16px 128px}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.8)}
+#lb .lb-btn{position:absolute;width:52px;height:52px;border-radius:999px;border:1px solid #5A5650;background:rgba(20,19,17,.8);color:var(--ink);font-size:22px;display:flex;align-items:center;justify-content:center}
+#lb-close{top:14px;right:14px}
+#lb-prev{left:14px;top:50%;transform:translateY(-50%)}
+#lb-next{right:14px;top:50%;transform:translateY(-50%)}
+#lb-cap{margin:0;text-align:center;font-size:15px;color:var(--soft)}
+#lb-more[hidden],#order-done[hidden]{display:none}
+.zoomable{cursor:zoom-in}
 @media (max-width:640px){.wall{padding:32px 20px 44px}.hero-banner{height:360px!important}}
 </style>
 </head>
@@ -103,7 +114,7 @@ label.f input{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid 
 </div>
 </div>
 <figure style="flex:1 1 440px;min-width:0;margin:0;display:flex;flex-direction:column;gap:14px">
-<div class="frame" style="padding:18px"><img src="maitres.jpg" alt="Les maîtres du jeu : un grand visage bleu face à une foule de figures noires et blanches sur fond rouge"></div>
+<div class="frame" style="padding:18px"><img class="hero-zoom" data-cap="Les maîtres du jeu · 2026, 120 × 120 cm" src="maitres.jpg" alt="Les maîtres du jeu : un grand visage bleu face à une foule de figures noires et blanches sur fond rouge"></div>
 <figcaption style="font-size:14px;color:var(--mute)">Les maîtres du jeu, 2026 · Acrylique sur toile de coton, 120 × 120 cm</figcaption>
 </figure>
 </section>
@@ -112,7 +123,7 @@ label.f input{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid 
 <div class="wrap">
 <p class="eyebrow" style="margin-bottom:8px">La salle · <span id="work-count"></span> toiles</p>
 <h2 class="display" style="font-size:44px;margin-bottom:12px">Sur les murs</h2>
-<p class="lead" style="max-width:560px;font-size:16px;margin-bottom:44px">Cliquez sur une toile pour l'approcher, voir ses détails et lire son histoire.</p>
+<p class="lead" style="max-width:560px;font-size:16px;margin-bottom:44px">Touchez une toile pour l'afficher en grand, puis lisez son histoire.</p>
 <div class="wall"><div class="works" id="works"></div></div>
 </div>
 </section>
@@ -120,8 +131,9 @@ label.f input{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid 
 <section id="oeuvre" class="wrap" style="padding-top:96px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
 <div style="flex:3 1 520px;min-width:0;display:flex;flex-direction:column;gap:16px">
 <div style="display:flex;justify-content:center;align-items:center;padding:28px;background:var(--bg2);min-height:380px">
-<img id="cur-img" src="" alt="" style="display:block;max-width:100%;max-height:680px;width:auto;height:auto;box-shadow:0 40px 80px -30px rgba(0,0,0,.9)">
+<img id="cur-img" class="zoomable" title="Toucher pour agrandir" src="" alt="" style="display:block;max-width:100%;max-height:680px;width:auto;height:auto;box-shadow:0 40px 80px -30px rgba(0,0,0,.9)">
 </div>
+<p style="margin:0;font-size:13px;color:var(--mute)">Touchez la toile pour l'agrandir.</p>
 <div class="thumbs" id="cur-views"></div>
 </div>
 <div style="flex:2 1 340px;min-width:0;display:flex;flex-direction:column;gap:20px">
@@ -223,15 +235,36 @@ label.f input{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid 
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.3z"/></svg>
 Commander sur WhatsApp
 </button>
+<div id="order-done" hidden style="padding:16px;border-radius:12px;border:1px solid #25D366;background:rgba(37,211,102,.08);display:flex;flex-direction:column;gap:10px">
+<div style="font-size:14px;color:var(--soft)">Commande n°</div>
+<div id="order-no" style="font-family:Syne,sans-serif;font-size:24px;font-weight:700;letter-spacing:.04em"></div>
+<p style="margin:0;font-size:14px;line-height:1.5;color:var(--soft)">Gardez ce numéro : il figure dans votre message WhatsApp et permet de suivre votre commande. Si WhatsApp ne s'est pas ouvert, touchez à nouveau le bouton vert.</p>
+<button class="pill" id="clear-cart" style="align-self:flex-start">Vider le panier</button>
+</div>
 <p style="margin:0;font-size:13px;line-height:1.5;color:var(--mute)">WhatsApp s'ouvre avec votre commande déjà rédigée. Samuel vous confirme le prix, la livraison et le paiement.</p>
 </div>
 </aside>
+</div>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Image en grand">
+<img id="lb-img" src="" alt="">
+<button class="lb-btn" id="lb-close" aria-label="Fermer">✕</button>
+<button class="lb-btn" id="lb-prev" aria-label="Image précédente">‹</button>
+<button class="lb-btn" id="lb-next" aria-label="Image suivante">›</button>
+<div style="position:absolute;left:16px;right:16px;bottom:14px;display:flex;flex-direction:column;align-items:center;gap:10px">
+<p id="lb-cap"></p>
+<button class="pill solid" id="lb-more" hidden style="white-space:nowrap">Lire l'histoire de la toile</button>
+</div>
 </div>
 
 <script>
 const WA = '237690548788';
 const I = (f) => '' + f;
 const WORKS = [
+  { title: 'Face au temps', year: '2026', size: '110 × 100 cm', medium: 'Acrylique sur toile de coton', flex: '1 1 280px', alt: 'Une foule de personnages bleus et bruns sur un fond orange et jaune, sous des masques et des poings levés', views: [['Vue d’ensemble', 'face-au-temps.jpg']],
+    text: 'Au premier plan, une foule de personnages en bleus et en bruns avance et se croise. Au-dessus d’eux flottent des masques, des poings levés et un grand visage sombre, sur un fond orange et jaune chargé de signes. Une ville entière semble faire face au temps qui passe.' },
+  { title: 'Elongi', year: '2026', size: '75 × 75 cm', medium: 'Acrylique sur toile de coton', flex: '1 1 280px', alt: 'Deux visages côte à côte, l’un bleu, jaune et vert, l’autre orangé coiffé de rose, sur un fond bleu clair', views: [['Vue d’ensemble', 'elongi.jpg']],
+    text: 'Deux visages se tiennent côte à côte. À gauche, un profil fait de bleus, de jaunes et de verts ; à droite, un visage orangé coiffé de rose, la bouche entrouverte. Autour d’eux, un ciel bleu clair traversé de formes rouges et noires.' },
   { title: 'Les maîtres du jeu', year: '2026', size: '120 × 120 cm', medium: 'Acrylique sur toile de coton', flex: '1 1 280px', alt: 'Un grand visage bleu face à une foule de figures noires et blanches sur fond rouge', views: [['Vue d’ensemble', 'maitres.jpg']],
     text: 'Un grand visage bleu, à gauche, fait face à une foule compacte de figures noires et blanches. Autour, un rouge incandescent envahit tout l’espace. Qui mène la partie, et qui la subit ?' },
   { title: 'Fara Fara', year: '2025', size: '125 × 75 cm', medium: 'Acrylique sur toile', flex: '2 1 520px', alt: 'Toile panoramique orange : une procession de personnages et un grand visage vert et jaune', views: [['Vue d’ensemble', 'fara.jpg'], ['Autre prise', 'orange-large.jpg']],
@@ -255,18 +288,20 @@ const WORKS = [
 ];
 const HEX = { Noir: '#151515', Blanc: '#F4F2EE', Gris: '#9A9A9A', Marine: '#1F2A4D', 'Crème': '#EFE6D2', 'Pétrole': '#1E5A5E' };
 const SIZES = ['Enfant', 'S', 'M', 'L', 'XL', 'XXL'];
+const COL_CODE = { Noir: 'NOI', Blanc: 'BLA', Gris: 'GRI', Marine: 'MAR', 'Crème': 'CRE', 'Pétrole': 'PET' };
+const SIZE_CODE = { Enfant: 'ENF', S: 'S', M: 'M', L: 'L', XL: 'XL', XXL: 'XXL' };
 const TEES = [
-  { id: 't1', name: 'T-shirt Visage bleu', desc: 'Le visage le plus coloré de la collection. Aussi en impression totale et en tailles enfant.', photos: ['tee06.jpg', 'tee07.jpg', 'tee08.jpg', 'tee09.jpg'], colors: ['Marine', 'Noir', 'Gris', 'Blanc', 'Crème', 'Pétrole'] },
-  { id: 't2', name: 'T-shirt Visage à l’œil', desc: 'Noir, blanc et une touche de rouge. Existe aussi en version « Street Wear » et en impression totale.', photos: ['tee15.jpg', 'tee13.jpg', 'tee11.jpg', 'tee14.jpg', 'tee16.jpg'], colors: ['Blanc', 'Gris', 'Noir'] },
-  { id: 't3', name: 'T-shirt Visage gris', desc: 'Un visage couronné aux tons gris et noirs, imprimé en grand sur la poitrine.', photos: ['tee03.jpg', 'tee01.jpg', 'tee05.jpg', 'tee04.jpg'], colors: ['Noir', 'Blanc'] },
-  { id: 't4', name: 'T-shirt Visage orange', desc: 'Un visage gris sur un fond orange et rouge, à porter seul ou sous une veste.', photos: ['tee02.jpg', 'tee10.jpg'], colors: ['Noir', 'Blanc'] }
+  { id: 't1', ref: 'TS-BLEU', name: 'T-shirt Visage bleu', desc: 'Le visage le plus coloré de la collection. Aussi en impression totale et en tailles enfant.', photos: ['tee06.jpg', 'tee07.jpg', 'tee08.jpg', 'tee09.jpg'], colors: ['Marine', 'Noir', 'Gris', 'Blanc', 'Crème', 'Pétrole'] },
+  { id: 't2', ref: 'TS-OEIL', name: 'T-shirt Visage à l’œil', desc: 'Noir, blanc et une touche de rouge. Existe aussi en version « Street Wear » et en impression totale.', photos: ['tee15.jpg', 'tee13.jpg', 'tee11.jpg', 'tee14.jpg', 'tee16.jpg'], colors: ['Blanc', 'Gris', 'Noir'] },
+  { id: 't3', ref: 'TS-GRIS', name: 'T-shirt Visage gris', desc: 'Un visage couronné aux tons gris et noirs, imprimé en grand sur la poitrine.', photos: ['tee03.jpg', 'tee01.jpg', 'tee05.jpg', 'tee04.jpg'], colors: ['Noir', 'Blanc'] },
+  { id: 't4', ref: 'TS-ORANGE', name: 'T-shirt Visage orange', desc: 'Un visage gris sur un fond orange et rouge, à porter seul ou sous une veste.', photos: ['tee02.jpg', 'tee10.jpg'], colors: ['Noir', 'Blanc'] }
 ];
 const PRODUCTS = [
-  { id: 'p1', cat: 'print', kind: 'print', name: 'Tirage d’art — Les chemins de la dignité', detail: 'Impression giclée, papier mat', img: 'chemins.jpg', bg: '#2A2724' },
-  { id: 'p2', cat: 'print', kind: 'print', name: 'Tirage d’art — Wake Up', detail: 'Impression giclée, papier mat', img: 'wakeup.jpg', bg: '#3A2A22' },
-  { id: 'p3', cat: 'bag', kind: 'tote', name: 'Tote bag — Urban Jungle 2', detail: 'Toile de coton naturel', img: 'urban.jpg', bg: '#3A2624' },
-  { id: 'p5', cat: 'paper', kind: 'cards', name: 'Cartes postales — lot de 5', detail: 'Cinq toiles de la galerie', img: 'maitres.jpg', img2: 'melodie.jpg', img3: 'chemins.jpg', bg: '#2E2433' },
-  { id: 'p6', cat: 'paper', kind: 'book', name: 'Carnet — Dikalo', detail: 'Couverture souple, pages blanches', img: 'dikalo.jpg', bg: '#2B2A36' }
+  { id: 'p1', ref: 'TA-CHEMINS', cat: 'print', kind: 'print', name: 'Tirage d’art — Les chemins de la dignité', detail: 'Impression giclée, papier mat', img: 'chemins.jpg', bg: '#2A2724' },
+  { id: 'p2', ref: 'TA-WAKEUP', cat: 'print', kind: 'print', name: 'Tirage d’art — Wake Up', detail: 'Impression giclée, papier mat', img: 'wakeup.jpg', bg: '#3A2A22' },
+  { id: 'p3', ref: 'TB-URBAN', cat: 'bag', kind: 'tote', name: 'Tote bag — Urban Jungle 2', detail: 'Toile de coton naturel', img: 'urban.jpg', bg: '#3A2624' },
+  { id: 'p5', ref: 'CP-LOT5', cat: 'paper', kind: 'cards', name: 'Cartes postales — lot de 5', detail: 'Cinq toiles de la galerie', img: 'maitres.jpg', img2: 'melodie.jpg', img3: 'chemins.jpg', bg: '#2E2433' },
+  { id: 'p6', ref: 'CN-DIKALO', cat: 'paper', kind: 'book', name: 'Carnet — Dikalo', detail: 'Couverture souple, pages blanches', img: 'dikalo.jpg', bg: '#2B2A36' }
 ];
 const CATS = [['all', 'Tout'], ['tee', 'T-shirts'], ['print', 'Tirages'], ['bag', 'Sacs'], ['paper', 'Papeterie']];
 
@@ -276,7 +311,8 @@ let sel = 0, view = 0, cat = 'all';
 const teeState = {};
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem('dalle-cart') || '[]'); } catch (e) { cart = []; }
-const save = () => { try { localStorage.setItem('dalle-cart', JSON.stringify(cart)); } catch (e) {} };
+let orderNo = null;
+const save = () => { orderNo = null; $('order-done').hidden = true; try { localStorage.setItem('dalle-cart', JSON.stringify(cart)); } catch (e) {} };
 
 /* onglets */
 function setTab(t) {
@@ -295,7 +331,7 @@ function renderWall() {
   $('works').innerHTML = WORKS.map((w, i) => `<button class="work${i === sel ? ' sel' : ''}" style="flex:${w.flex}" data-i="${i}" aria-label="Voir ${esc(w.title)}">
     <div class="frame"><img src="${I(w.views[0][1])}" alt="${esc(w.alt)}" loading="lazy"></div>
     <div><h3>${esc(w.title)}</h3><small>${esc(w.year)} · ${esc(w.size)}</small></div></button>`).join('');
-  $('works').querySelectorAll('.work').forEach((b) => b.onclick = () => { sel = +b.dataset.i; view = 0; renderAll(); $('oeuvre').scrollIntoView(); });
+  $('works').querySelectorAll('.work').forEach((b) => b.onclick = () => { openLb(WORKS.map((w, k) => ({ src: I(w.views[0][1]), alt: w.alt, cap: w.title + ' · ' + w.year + ', ' + w.size, work: k })), +b.dataset.i); $('lb-more').hidden = false; });
 }
 function renderCur() {
   const w = WORKS[sel];
@@ -319,7 +355,7 @@ function renderTees() {
   $('tees').innerHTML = TEES.map((t) => {
     const s = teeState[t.id] || (teeState[t.id] = { ph: 0, col: t.colors[0], sz: 'M' });
     return `<article style="display:flex;flex-direction:column;gap:16px" data-t="${t.id}">
-      <img src="${I(t.photos[s.ph])}" alt="${esc(t.name)}, porté" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 25%;background:var(--bg2)">
+      <img data-zoom class="zoomable" src="${I(t.photos[s.ph])}" alt="${esc(t.name)}, porté" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 25%;background:var(--bg2)">
       <div class="thumbs">${t.photos.map((p, i) => `<button class="${i === s.ph ? 'on' : ''}" data-ph="${i}" aria-label="Photo ${i + 1}" style="padding:0"><img src="${I(p)}" alt="" loading="lazy" style="width:72px;height:54px"></button>`).join('')}</div>
       <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline"><h3 class="display" style="font-size:24px">${esc(t.name)}</h3><div style="flex-shrink:0;font-weight:600">[PRIX]</div></div>
       <p style="margin:0;font-size:15px;line-height:1.6;color:var(--mute)">${esc(t.desc)}</p>
@@ -335,7 +371,8 @@ function renderTees() {
     a.querySelectorAll('[data-ph]').forEach((b) => b.onclick = () => { s.ph = +b.dataset.ph; renderTees(); });
     a.querySelectorAll('[data-col]').forEach((b) => b.onclick = () => { s.col = b.dataset.col; renderTees(); });
     a.querySelectorAll('[data-sz]').forEach((b) => b.onclick = () => { s.sz = b.dataset.sz; renderTees(); });
-    a.querySelector('[data-add]').onclick = () => addToCart({ key: t.id + '|' + s.col + '|' + s.sz, name: t.name, opts: s.col + ', taille ' + s.sz, img: t.photos[0] });
+    a.querySelector('[data-zoom]').onclick = () => openLb(t.photos.map((p) => ({ src: I(p), alt: t.name, cap: t.name })), s.ph);
+    a.querySelector('[data-add]').onclick = () => addToCart({ key: t.id + '|' + s.col + '|' + s.sz, ref: t.ref + '-' + COL_CODE[s.col] + '-' + SIZE_CODE[s.sz], name: t.name, opts: s.col + ', taille ' + s.sz, img: t.photos[0] });
   });
 }
 function mock(p) {
@@ -351,7 +388,7 @@ function renderProducts() {
     <div class="mock" style="background:${p.bg}">${mock(p)}</div>
     <div style="display:flex;justify-content:space-between;gap:16px"><div><h3 class="display" style="font-size:19px">${esc(p.name)}</h3><p style="margin:6px 0 0;font-size:14px;color:var(--mute)">${esc(p.detail)}</p></div><div style="flex-shrink:0;font-weight:600">[PRIX]</div></div>
     <button class="pill acc" data-id="${p.id}" style="min-height:48px">Ajouter au panier</button></article>`).join('');
-  $('products').querySelectorAll('[data-id]').forEach((b) => b.onclick = () => { const p = PRODUCTS.find((x) => x.id === b.dataset.id); addToCart({ key: p.id, name: p.name, opts: '', img: p.img }); });
+  $('products').querySelectorAll('[data-id]').forEach((b) => b.onclick = () => { const p = PRODUCTS.find((x) => x.id === b.dataset.id); addToCart({ key: p.id, ref: p.ref, name: p.name, opts: '', img: p.img }); });
 }
 function renderShop() {
   renderCats();
@@ -372,7 +409,7 @@ function renderCart() {
   $('cart-count').textContent = n;
   $('cart-form').hidden = n === 0;
   $('cart-lines').innerHTML = n === 0 ? '<p class="lead">Votre panier est vide. Découvrez la boutique pour y ajouter des articles.</p>' :
-    cart.map((c, i) => `<div class="line"><img src="${I(c.img)}" alt=""><div style="flex:1;min-width:0"><div style="font-weight:600">${esc(c.name)}</div><div style="font-size:14px;color:var(--mute)">${esc(c.opts)}</div></div>
+    cart.map((c, i) => `<div class="line"><img src="${I(c.img)}" alt=""><div style="flex:1;min-width:0"><div style="font-weight:600">${esc(c.name)}</div><div style="font-size:14px;color:var(--mute)">${esc(c.opts)}</div><div style="font-size:12px;color:var(--mute);letter-spacing:.04em">Réf. ${esc(c.ref || '—')}</div></div>
     <div class="qty"><button data-m="${i}" aria-label="Retirer un">−</button><span>${c.qty}</span><button data-p="${i}" aria-label="Ajouter un">+</button></div></div>`).join('');
   $('cart-lines').querySelectorAll('[data-m]').forEach((b) => b.onclick = () => { const c = cart[+b.dataset.m]; c.qty--; if (c.qty <= 0) cart.splice(+b.dataset.m, 1); save(); renderCart(); });
   $('cart-lines').querySelectorAll('[data-p]').forEach((b) => b.onclick = () => { cart[+b.dataset.p].qty++; save(); renderCart(); });
@@ -382,13 +419,43 @@ $('open-cart').onclick = () => openCart(true);
 $('close-cart').onclick = () => openCart(false);
 $('cart-shade').onclick = () => openCart(false);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') openCart(false); });
+function makeOrderNo() {
+  const d = new Date(), pad = (x) => String(x).padStart(2, '0');
+  const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let r = '';
+  const rnd = (window.crypto && crypto.getRandomValues) ? crypto.getRandomValues(new Uint32Array(4)) : [0, 0, 0, 0].map(() => Math.floor(Math.random() * 1e9));
+  for (let i = 0; i < 4; i++) r += A[rnd[i] % A.length];
+  return 'SD-' + String(d.getFullYear()).slice(2) + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + r;
+}
 $('send-wa').onclick = () => {
+  if (!cart.length) return;
+  if (!orderNo) orderNo = makeOrderNo();
   const name = $('c-name').value.trim(), city = $('c-city').value.trim();
   const pay = (document.querySelector('input[name=pay]:checked') || {}).value || '';
-  const lines = cart.map((c) => '• ' + c.qty + ' × ' + c.name + (c.opts ? ' (' + c.opts + ')' : '')).join('\n');
-  const msg = 'Bonjour Samuel, je souhaite commander :\n' + lines + '\n\nNom : ' + (name || '—') + '\nLivraison : ' + (city || '—') + '\nPaiement : ' + pay + '\n\nMerci !';
+  const n = cart.reduce((a, c) => a + c.qty, 0);
+  const lines = cart.map((c) => '• ' + c.qty + ' × ' + c.name + (c.opts ? ' (' + c.opts + ')' : '') + (c.ref ? ' — réf. ' + c.ref : '')).join('\n');
+  const msg = 'Bonjour Samuel, voici ma commande n° ' + orderNo + ' :\n\n' + lines + '\n\nNombre d\u2019articles : ' + n + '\nNom : ' + (name || '—') + '\nLivraison : ' + (city || '—') + '\nPaiement : ' + pay + '\n\nMerci de me confirmer le prix total et la livraison.';
+  $('order-no').textContent = orderNo; $('order-done').hidden = false;
   window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
 };
+$('clear-cart').onclick = () => { cart = []; save(); renderCart(); };
+
+
+/* visionneuse */
+let lbList = [], lbI = 0;
+function lbShow() { const it = lbList[lbI]; $('lb-img').src = it.src; $('lb-img').alt = it.alt || ''; $('lb-cap').textContent = it.cap || ''; const many = lbList.length > 1; $('lb-prev').hidden = !many; $('lb-next').hidden = !many; }
+function openLb(list, i) { lbList = list; lbI = i || 0; lbShow(); $('lb').classList.add('open'); document.body.style.overflow = 'hidden'; $('lb-close').focus(); }
+function closeLb() { $('lb').classList.remove('open'); document.body.style.overflow = ''; $('lb-more').hidden = true; }
+$('lb-more').onclick = (e) => { e.stopPropagation(); const k = lbList[lbI].work; closeLb(); if (k !== undefined) { sel = k; view = 0; renderAll(); } $('oeuvre').scrollIntoView(); };
+$('lb-close').onclick = closeLb;
+$('lb-prev').onclick = (e) => { e.stopPropagation(); lbI = (lbI + lbList.length - 1) % lbList.length; lbShow(); };
+$('lb-next').onclick = (e) => { e.stopPropagation(); lbI = (lbI + 1) % lbList.length; lbShow(); };
+$('lb').onclick = (e) => { if (e.target.id === 'lb') closeLb(); };
+document.addEventListener('keydown', (e) => { if (!$('lb').classList.contains('open')) return; if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowRight') $('lb-next').click(); if (e.key === 'ArrowLeft') $('lb-prev').click(); });
+let tx = null;
+$('lb').addEventListener('touchstart', (e) => { tx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+$('lb').addEventListener('touchend', (e) => { if (tx === null || lbList.length < 2) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) (dx < 0 ? $('lb-next') : $('lb-prev')).click(); tx = null; });
+$('cur-img').onclick = () => { const w = WORKS[sel]; openLb(w.views.map((v) => ({ src: I(v[1]), alt: w.alt, cap: w.title + ' — ' + v[0] + ' · ' + w.year + ', ' + w.size })), view); };
+document.querySelectorAll('img.hero-zoom').forEach((im) => { im.classList.add('zoomable'); im.onclick = () => openLb([{ src: im.src, alt: im.alt, cap: im.dataset.cap || '' }], 0); });
 
 function renderAll() { renderWall(); renderCur(); }
 renderAll(); renderShop(); renderCart();
